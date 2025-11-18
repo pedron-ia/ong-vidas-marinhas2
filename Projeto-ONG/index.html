@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONG - Vidas Marinhas SOS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- CABEÇALHO -->
+  <header>
+    <h1>VIDAS MARINHAS - SOS</h1>
+  </header>
+
+  <!-- MENU INTERATIVO -->
+  <nav class="menu">
+    <div class="logo">🌊 Vidas Marinhas</div>
+    <button class="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+    <ul class="menu-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projetos-sociais.html">Projetos</a>
+        <ul class="submenu">
+          <li><a href="#">Preservação</a></li>
+          <li><a href="#">Educação Ambiental</a></li>
+          <li><a href="#">Impactos Ambientais</a></li>
+        </ul>
+      </li>
+      <li><a href="cadastro.html">Cadastro</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!--  IMAGEM DE DESTAQUE -->
+  <main>
+    <picture>
+      <source media="(max-width:600px)" srcset="imagem/fundo-mobile.webp">
+      <img src="imagem/fundo-grande.webp" alt="Tartaruga com uma sacola na boca">
+    </picture>
+
+    <!--  SOBRE NÓS -->
+    <section>
+      <h2>Sobre nós</h2>
+      <p>
+        Somos uma organização sem fins lucrativos dedicada à preservação da vida marinha.
+        Trabalhamos para conscientizar a população sobre o impacto da poluição nos mares,
+        promovendo projetos de reabilitação e educação ambiental.
+      </p>
+    </section>
+
+    <!-- CONTATO -->
+    <section>
+      <h2>Contato</h2>
+      <p><strong>Email:</strong> contato@vidasmarinhas.org.br</p>
+      <p><strong>Telefone:</strong> (75) 3241-5559</p>
+      <p><strong>Endereço:</strong> Rodovia dos Naufrágos - Aracaju/SE</p>
+      <button onclick="abrirModal()">Quero Ajudar</button>
+    </section>
+  </main>
+
+  <!-- 🐚 SEÇÃO HERO — abertura inspiracional -->
+<section class="hero-text">
+  <h2>O futuro dos oceanos depende de nós 🌊</h2>
+  <p>
+    Cada tartaruga salva, cada praia limpa e cada criança conscientizada
+    fazem parte de um mesmo propósito: restaurar a vida marinha e proteger
+    o equilíbrio do nosso planeta.
+  </p>
+  <button onclick="abrirModal()">Quero Fazer Parte</button>
+</section>
+
+<!-- 🌿 MISSÃO, VISÃO E VALORES -->
+<section class="missao">
+  <h2>Nossa Missão</h2>
+  <p>
+    Preservar a vida marinha, promover educação ambiental e inspirar pessoas
+    a cuidarem do planeta como seu verdadeiro lar.
+  </p>
+
+  <h2>Visão</h2>
+  <p>
+    Um mundo onde mares limpos e ecossistemas equilibrados sejam realidade
+    para as próximas gerações.
+  </p>
+
+  <h2>Valores</h2>
+  <ul>
+    <li>🌿 Sustentabilidade</li>
+    <li>💙 Empatia</li>
+    <li>🤝 Cooperação</li>
+    <li>📚 Educação</li>
+    <li>🌍 Responsabilidade ambiental</li>
+  </ul>
+</section>
+
+<!-- 🐠 IMPACTO REAL -->
+<section class="impacto">
+  <h2>Nosso impacto até aqui</h2>
+  <div class="cards-container">
+    <div class="card">
+      <h3>🌊 3.200 kg</h3>
+      <p>de lixo retirados de praias e rios no último ano</p>
+    </div>
+    <div class="card">
+      <h3>🐢 180</h3>
+      <p>tartarugas reabilitadas e devolvidas ao mar</p>
+    </div>
+    <div class="card">
+      <h3>👧 1.500+</h3>
+      <p>crianças impactadas por programas de educação ambiental</p>
+    </div>
+  </div>
+</section>
+
+<!-- 🌎 CHAMADA FINAL À AÇÃO -->
+<section class="cta-final">
+  <h2>O mar pede ajuda — e você pode atender 💧</h2>
+  <p>
+    Enquanto ondas levam o plástico para longe, nossa missão é trazer
+    de volta a esperança. Doe, participe, compartilhe — e faça parte
+    do movimento azul.
+  </p>
+  <button onclick="abrirModal()">Apoiar a Causa</button>
+</section>
+
+  <!--  RODAPÉ -->
+  <footer>
+    <h3>Todos os direitos reservados</h3>
+    <
+  </footer>
+
+  <!--  COMPONENTES DE INTERFACE -->
+  <div id="alerta" class="alerta">🐠 Cadastro enviado com sucesso!</div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h2>Ajude a ONG 🌍</h2>
+      <p>Doe ou torne-se voluntário e faça parte da preservação da vida marinha.</p>
+      <button onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

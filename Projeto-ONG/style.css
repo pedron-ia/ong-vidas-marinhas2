@@ -1,0 +1,515 @@
+@charset "UTF-8";
+
+/* ==========================================================
+   ONG VIDAS MARINHAS - ENTREGA II FINAL
+   Layout responsivo, completo e acessível
+   ========================================================== */
+
+/* ---------------- VARIÁVEIS DE DESIGN ---------------- */
+:root {
+  /* Paleta (8 cores) */
+  --azul-escuro: #003b66;
+  --azul-claro: #00a6c7;
+  --verde-mar: #2cbfa3;
+  --amarelo: #ffd54f;
+  --cinza: #e7eef2;
+  --cinza-escuro: #3e4a52;
+  --branco: #ffffff;
+  --texto: #1a1a1a;
+
+  /* Tipografia */
+  --fonte-titulo: 'Montserrat', sans-serif;
+  --fonte-texto: 'Open Sans', sans-serif;
+
+  /* Tamanhos tipográficos (hierarquia) */
+  --fs-xs: 0.75rem;
+  --fs-s: 0.9rem;
+  --fs-m: 1rem;
+  --fs-l: 1.3rem;
+  --fs-xl: 2rem;
+
+  /* Espaçamento modular */
+  --esp-1: 8px;
+  --esp-2: 16px;
+  --esp-3: 24px;
+  --esp-4: 32px;
+  --esp-5: 48px;
+  --esp-6: 64px;
+}
+
+/* ---------------- RESET ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background-color: var(--cinza);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+/* ---------------- GRID BASE (12 colunas) ---------------- */
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--esp-2);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--esp-3);
+}
+
+/* ---------------- CABEÇALHO ---------------- */
+header {
+  background: linear-gradient(to bottom, var(--azul-claro), var(--azul-escuro));
+  color: white;
+  text-align: center;
+  padding: var(--esp-4) var(--esp-2);
+}
+
+header h1 {
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-xl);
+  letter-spacing: 1px;
+}
+
+/* ---------------- MENU ---------------- */
+.menu {
+  background-color: var(--azul-escuro);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--esp-2) var(--esp-3);
+  position: relative;
+  z-index: 50;
+}
+
+.menu .logo {
+  font-family: var(--fonte-titulo);
+  font-weight: bold;
+  font-size: var(--fs-l);
+}
+
+/* links principais (desktop) */
+.menu-links {
+  list-style: none;
+  display: flex;
+  gap: var(--esp-3);
+  align-items: center;
+}
+
+.menu-links > li {
+  position: relative;
+}
+
+.menu-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.menu-links a:hover,
+.menu-links a:focus {
+  background-color: var(--azul-claro);
+  outline: none;
+}
+
+/* submenu */
+.submenu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  list-style: none;
+  background-color: var(--azul-escuro);
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.submenu li a {
+  display: block;
+  padding: var(--esp-1) var(--esp-2);
+}
+
+.menu-links > li:hover > .submenu {
+  display: block;
+}
+
+/* botão hambúrguer */
+.menu-toggle {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  font-size: 1.6rem;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  display: none;
+}
+
+/* ---------------- MAIN ---------------- */
+main {
+  grid-column: 2 / 12;
+  background-color: var(--branco);
+  border-radius: 10px;
+  padding: var(--esp-4);
+  margin: var(--esp-5) auto;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+main img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: var(--esp-3);
+}
+
+/* ---------------- TEXTOS ---------------- */
+h2 {
+  font-family: var(--fonte-titulo);
+  color: var(--azul-escuro);
+  margin-bottom: var(--esp-2);
+  text-align: center;
+  font-size: var(--fs-l);
+}
+
+p {
+  margin-bottom: var(--esp-3);
+  text-align: justify;
+  font-size: var(--fs-m);
+}
+
+/* ---------------- BOTÕES ---------------- */
+button {
+  background-color: var(--azul-claro);
+  color: white;
+  border: none;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: var(--verde-mar);
+}
+
+button:focus {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+/* ---------------- CARDS ---------------- */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--esp-3);
+  margin-top: var(--esp-3);
+}
+
+.card {
+  background-color: var(--branco);
+  border: 1px solid #d1dbe0;
+  border-radius: 8px;
+  padding: var(--esp-3);
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Badge / Tag */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: var(--fs-s);
+  background-color: var(--azul-claro);
+  color: white;
+  border-radius: 16px;
+  margin-top: var(--esp-2);
+}
+
+/* ---------------- FORMULÁRIO ---------------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  background-color: white;
+  border-radius: 8px;
+  padding: var(--esp-4);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+fieldset {
+  border: 2px solid var(--azul-claro);
+  border-radius: 8px;
+  padding: var(--esp-3);
+}
+
+legend {
+  color: var(--azul-escuro);
+  font-weight: bold;
+  font-family: var(--fonte-titulo);
+}
+
+input, select {
+  width: 100%;
+  padding: var(--esp-2);
+  border: 1px solid #cdd6db;
+  border-radius: 5px;
+  font-size: var(--fs-m);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 4px var(--azul-claro);
+}
+
+/* ---------------- MODAL / ALERTA ---------------- */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: var(--esp-4);
+  border-radius: 10px;
+  max-width: 400px;
+  text-align: center;
+}
+
+.alerta {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: var(--verde-mar);
+  color: white;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: 6px;
+  display: none;
+}
+
+/* ---------------- RODAPÉ ---------------- */
+footer {
+  background-color: var(--azul-escuro);
+  color: white;
+  text-align: center;
+  padding: var(--esp-3);
+  font-size: var(--fs-s);
+}
+
+/* ---------------- RESPONSIVIDADE (5 breakpoints) ---------------- */
+
+/* >1200px (desktop grande) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1400px;
+  }
+}
+
+/* 992px (desktop médio) */
+@media (max-width: 992px) {
+  main {
+    grid-column: 1 / 13;
+  }
+}
+
+/* 768px (tablet) */
+@media (max-width: 768px) {
+  .menu-toggle { display: inline-block; }
+  .menu-links { display: none; flex-direction: column; background-color: var(--azul-escuro); width: 100%; position: absolute; top: 100%; left: 0; }
+  .menu-links.active { display: flex; }
+}
+
+/* 600px (celular grande) */
+@media (max-width: 600px) {
+  main {
+    margin: var(--esp-3);
+    padding: var(--esp-3);
+  }
+  h2 { font-size: var(--fs-m); }
+  p { font-size: var(--fs-s); }
+}
+
+/* 400px (celular pequeno) */
+@media (max-width: 400px) {
+  button {
+    width: 100%;
+  }
+  .menu .logo {
+    font-size: var(--fs-s);
+  }
+}
+/* =================== AJUSTES DE ESTILO PARA PROJETOS SOCIAIS =================== */
+
+/* Bloco geral dos projetos */
+.projeto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--esp-4);
+  margin: var(--esp-5) auto;
+  max-width: 1100px;
+  background-color: var(--branco);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.projeto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.projeto img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  object-fit: cover;
+}
+
+.conteudo-projeto {
+  flex: 1;
+  min-width: 320px;
+  padding: var(--esp-4);
+  background-color: #ffffff;
+}
+
+/* Título */
+.conteudo-projeto h3 {
+  color: var(--azul-escuro);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-l);
+  margin-bottom: var(--esp-2);
+}
+
+/* Parágrafo */
+.conteudo-projeto p {
+  color: var(--texto);
+  font-size: var(--fs-m);
+  margin-bottom: var(--esp-3);
+  line-height: 1.7;
+}
+
+/* Lista */
+.conteudo-projeto ul {
+  margin-left: var(--esp-3);
+  margin-bottom: var(--esp-3);
+  color: var(--texto);
+  font-size: var(--fs-m);
+}
+
+.conteudo-projeto li {
+  margin-bottom: var(--esp-1);
+}
+
+/* Botão */
+.conteudo-projeto button {
+  display: inline-block;
+  background-color: var(--azul-claro);
+  color: white;
+  border: none;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.conteudo-projeto button:hover {
+  background-color: var(--verde-mar);
+}
+
+/* Badge */
+.tag {
+  display: inline-block;
+  background-color: var(--azul-claro);
+  color: white;
+  padding: 4px 10px;
+  font-size: var(--fs-s);
+  border-radius: 20px;
+  margin-bottom: var(--esp-2);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .projeto {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .projeto img {
+    max-width: 100%;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .conteudo-projeto {
+    padding: var(--esp-3);
+  }
+
+  .conteudo-projeto ul {
+    text-align: left;
+  }
+}
+/* ==========================================================
+   AJUSTES DE ACABAMENTO VISUAL (PADRONIZAÇÃO ENTRE SEÇÕES)
+   ========================================================== */
+
+/* Garante contraste e espaçamento equilibrado */
+section {
+  margin: var(--esp-5) auto;
+  padding: var(--esp-4) var(--esp-3);
+  border-radius: 10px;
+  max-width: 1100px;
+}
+
+/* Alternância de fundo entre blocos */
+section:nth-of-type(odd) {
+  background-color: var(--branco);
+}
+
+section:nth-of-type(even) {
+  background-color: #f2f8fb;
+}
+
+/* Cabeçalhos de seção */
+section h2 {
+  color: var(--azul-escuro);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-l);
+  margin-bottom: var(--esp-3);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* Texto mais legível */
+section p {
+  font-size: var(--fs-m);
+  line-height: 1.7;
+  colo
